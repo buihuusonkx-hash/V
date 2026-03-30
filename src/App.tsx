@@ -8,9 +8,10 @@ const { Option } = Select;
 const { Title, Text } = Typography;
 
 const App = () => {
-  const [subject, setSubject] = useState('Toán');
-  const [grade, setGrade] = useState('Lớp 7');
-  const [isAdvanced, setIsAdvanced] = useState(false);
+  const [subject, setSubject] = useState('Toán học');
+  const [grade, setGrade] = useState('Lớp 1');
+  const [isDigitalComp, setIsDigitalComp] = useState(true);
+  const [isAI, setIsAI] = useState(false);
   const [lessonFile, setLessonFile] = useState<any>(null);
   const [ppctFile, setPpctFile] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -38,12 +39,13 @@ const App = () => {
       Thông tin:
       - Môn học: ${subject}
       - Khối lớp: ${grade}
-      - Chế độ: ${isAdvanced ? 'Nâng cao (bao gồm lập trình, AI, an toàn mạng)' : 'Cơ bản (khai thác thông tin, truyền thông số)'}
+      - Tích hợp Năng lực số: ${isDigitalComp ? 'Có' : 'Không'}
+      - Tích hợp AI: ${isAI ? 'Có' : 'Không'}
       
       Yêu cầu:
       1. Phân tích các năng lực số cần đạt trong bài học này (theo khung năng lực số Việt Nam).
-      2. Thiết kế các hoạt động học tập có ứng dụng công nghệ thông tin sáng tạo.
-      3. Đề xuất các công cụ số phù hợp (ví dụ: Canva, Kahoot, Padlet, Google Workspace...).
+      2. Thiết kế các hoạt động học tập có ứng dụng công nghệ thông tin sáng tạo${isAI ? ', đặc biệt là ứng dụng Trí tuệ nhân tạo (AI)' : ''}.
+      3. Đề xuất các công cụ số phù hợp (ví dụ: Canva, Kahoot, Padlet, Google Workspace...${isAI ? ', ChatGPT, Gemini, Canva AI, các công cụ tạo ảnh AI' : ''}).
       4. Cấu trúc giáo án theo quy định hiện hành (Công văn 5512).
       
       Hãy trình bày bằng tiếng Việt, định dạng Markdown rõ ràng, chuyên nghiệp.`;
@@ -132,7 +134,7 @@ const App = () => {
                     onChange={setSubject}
                     size="large"
                   >
-                    <Option value="Toán">Toán học</Option>
+                    <Option value="Toán học">Toán học</Option>
                     <Option value="Ngữ văn">Ngữ văn</Option>
                     <Option value="Tiếng Anh">Tiếng Anh</Option>
                     <Option value="Vật lý">Vật lý</Option>
@@ -142,6 +144,7 @@ const App = () => {
                     <Option value="Địa lý">Địa lý</Option>
                     <Option value="Tin học">Tin học</Option>
                     <Option value="GDCD">GDCD</Option>
+                    <Option value="GDTC">Giáo dục thể chất (GDTC)</Option>
                   </Select>
                 </div>
                 <div>
@@ -158,14 +161,25 @@ const App = () => {
                   </Select>
                 </div>
               </div>
-              <div className="mt-8 p-4 bg-blue-50 rounded-2xl border border-blue-100">
-                <Checkbox 
-                  checked={isAdvanced} 
-                  onChange={(e) => setIsAdvanced(e.target.checked)}
-                  className="font-semibold text-blue-800"
-                >
-                  Lồng ghép năng lực số nâng cao (AI, Lập trình, An toàn mạng)
-                </Checkbox>
+              <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                  <Checkbox 
+                    checked={isDigitalComp} 
+                    onChange={(e) => setIsDigitalComp(e.target.checked)}
+                    className="font-semibold text-blue-800"
+                  >
+                    Tích hợp năng lực số (Khai thác, truyền thông, an toàn số)
+                  </Checkbox>
+                </div>
+                <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100">
+                  <Checkbox 
+                    checked={isAI} 
+                    onChange={(e) => setIsAI(e.target.checked)}
+                    className="font-semibold text-purple-800"
+                  >
+                    Tích hợp AI & Công nghệ mới (Generative AI, Lập trình)
+                  </Checkbox>
+                </div>
               </div>
             </Card>
 
